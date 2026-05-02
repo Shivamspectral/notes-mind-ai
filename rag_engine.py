@@ -9,9 +9,10 @@ from pptx import Presentation
 from dotenv import load_dotenv
 
 load_dotenv()
-
-client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
-
+api_key = os.getenv("GOOGLE_API_KEY")
+if not api_key:
+    raise ValueError("GOOGLE_API_KEY not found. Add it to .env locally or Streamlit Secrets on cloud.")
+client = genai.Client(api_key=api_key)
 
 # ─────────────────────────────────────────
 # 1. EXTRACT TEXT FROM ANY FILE TYPE
